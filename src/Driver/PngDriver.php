@@ -43,7 +43,6 @@ final class PngDriver implements ImageDriver
             }
         }
 
-        imagedestroy($gd);
         return $resource;
     }
 

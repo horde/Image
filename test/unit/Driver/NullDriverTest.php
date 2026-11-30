@@ -52,7 +52,6 @@ final class NullDriverTest extends TestCase
         imagepng($gd);
         $png = ob_get_clean();
         self::assertNotFalse($png);
-        imagedestroy($gd);
 
         $loaded = $this->driver->load($png);
 
@@ -75,7 +74,6 @@ final class NullDriverTest extends TestCase
         $tmp = tempnam(sys_get_temp_dir(), 'null_test_');
         self::assertNotFalse($tmp);
         imagepng($gd, $tmp);
-        imagedestroy($gd);
 
         try {
             $loaded = $this->driver->loadFile($tmp);

@@ -56,7 +56,6 @@ final class PngDriverTest extends TestCase
         self::assertNotFalse($gd, 'Encoded PNG must be loadable by GD');
         self::assertSame(4, imagesx($gd));
         self::assertSame(4, imagesy($gd));
-        imagedestroy($gd);
     }
 
     public function testEncodePreservesPixelColors(): void
@@ -71,7 +70,6 @@ final class PngDriverTest extends TestCase
         self::assertSame(0, ($rgb >> 16) & 0xFF);
         self::assertSame(255, ($rgb >> 8) & 0xFF);
         self::assertSame(0, $rgb & 0xFF);
-        imagedestroy($gd);
     }
 
     public function testLoadFromData(): void
@@ -85,7 +83,6 @@ final class PngDriverTest extends TestCase
         imagepng($gd);
         $png = ob_get_clean();
         self::assertNotFalse($png);
-        imagedestroy($gd);
 
         $loaded = $this->driver->load($png);
         self::assertInstanceOf(PngResource::class, $loaded);

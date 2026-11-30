@@ -106,6 +106,5 @@ class Horde_Image_Effect_Gd_Blur extends Horde_Image_Effect
         imagefilter($img, IMG_FILTER_GAUSSIAN_BLUR);
 
         // Clean up
-        imagedestroy($prevImage);
     }
 }
